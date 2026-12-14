@@ -242,7 +242,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 560px;
+            min-height: 580px;
         }
 
         .mockup-glow {
@@ -255,16 +255,82 @@
             pointer-events: none;
         }
 
+        .hero-phones {
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 10px;
+            width: min(100%, 460px);
+            padding-bottom: 28px;
+        }
+
+        .hero-phone {
+            position: relative;
+            width: 48%;
+            filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.55));
+        }
+
+        .hero-phone img {
+            width: 100%;
+            height: auto;
+        }
+
+        .hero-phone.is-before {
+            transform: rotate(-5deg) translateY(18px);
+            z-index: 1;
+            opacity: 0.88;
+        }
+
+        .hero-phone.is-after {
+            width: 52%;
+            transform: rotate(4deg);
+            z-index: 2;
+            animation: hero-float 5.5s ease-in-out infinite;
+        }
+
+        .ba-chip {
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            z-index: 3;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transform: translateX(-50%);
+            min-height: 36px;
+            padding: 0 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(18, 21, 26, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .ba-chip span {
+            color: #8EB6FF;
+        }
+
+        @keyframes hero-float {
+            0%, 100% { transform: rotate(4deg) translateY(0); }
+            50% { transform: rotate(4deg) translateY(-10px); }
+        }
+
         .mockup {
             position: relative;
-            width: min(100%, 360px);
+            width: min(100%, 340px);
             filter: drop-shadow(0 28px 60px rgba(0, 0, 0, 0.55));
         }
 
         .mockup img {
             width: 100%;
             height: auto;
-            border-radius: 28px;
         }
 
         .features {
@@ -370,11 +436,11 @@
         }
 
         .feature-visual .mockup {
-            width: min(100%, 340px);
+            width: min(100%, 320px);
         }
 
         .feature-visual .mockup.mockup-lg {
-            width: min(100%, 408px);
+            width: min(100%, 360px);
         }
 
         footer {
@@ -409,6 +475,10 @@
             .mockup-stage {
                 min-height: auto;
                 order: -1;
+            }
+
+            .hero-phones {
+                width: min(100%, 360px);
             }
 
             .mockup { width: min(100%, 300px); }
@@ -457,6 +527,19 @@
             .nav-links a:not(.is-active):not([href="blog/"]) { display: none; }
             .nav-cta { margin-left: 0; }
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-phone.is-after {
+                animation: none;
+                transform: rotate(4deg);
+            }
+            .feature-copy,
+            .feature-visual {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
     </style>
 </head>
 <body>
@@ -495,8 +578,16 @@
 
             <div class="mockup-stage">
                 <div class="mockup-glow" aria-hidden="true"></div>
-                <div class="mockup">
-                    <img src="assets/1-preview.png" alt="EzyPaint color preview of a living room">
+                <div class="hero-phones" aria-label="Before and after paint preview">
+                    <div class="hero-phone is-before">
+                        <img src="assets/mockup1-before.png" alt="Living room photo before painting">
+                    </div>
+                    <div class="hero-phone is-after">
+                        <img src="assets/mockup1-after.png" alt="Same living room with a blue accent wall preview">
+                    </div>
+                    <div class="ba-chip" aria-hidden="true">
+                        Before <span>→</span> After
+                    </div>
                 </div>
             </div>
         </div>
@@ -518,7 +609,7 @@
                 </div>
                 <div class="feature-visual">
                     <div class="mockup">
-                        <img src="assets/2-surfaces.png" alt="EzyPaint surface and color picker">
+                        <img src="assets/mockup2-surfaces.png" alt="EzyPaint exterior surface and color picker">
                     </div>
                 </div>
             </article>
@@ -539,7 +630,7 @@
                 </div>
                 <div class="feature-visual">
                     <div class="mockup mockup-lg">
-                        <img src="assets/3-colors.png" alt="EzyPaint custom color editor">
+                        <img src="assets/mockup4-colors.png" alt="EzyPaint custom RGB color editor">
                     </div>
                 </div>
             </article>
@@ -560,7 +651,7 @@
                 </div>
                 <div class="feature-visual">
                     <div class="mockup">
-                        <img src="assets/4-history.png" alt="EzyPaint history of color previews">
+                        <img src="assets/mockup3-history.png" alt="EzyPaint history of before and after previews">
                     </div>
                 </div>
             </article>
