@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EzyPaint — Try colors before you paint</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="EzyPaint: snap a photo, pick a color, and preview a realistic paint job on walls, ceilings, floors, and doors.">
+    <link rel="icon" href="ezypaint.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #121214;
+            --bg-deep: #000000;
+            --bg-elevated: #12151A;
+            --bg-muted: #1A1F27;
+            --border: #2A313C;
+            --mint: #30F2B2;
+            --violet: #968CEE;
+            --pink: #F68BBB;
+            --text: #F3F5F7;
+            --muted: #9AA3B2;
+            --tertiary: #6B7380;
+            --max: 1120px;
+            --page-pad: clamp(20px, 3vw, 40px);
+            --brand-gradient: linear-gradient(90deg, #4C8DFF 0%, #A06BFF 50%, #F25CA2 100%);
+        }
+
+        * { box-sizing: border-box; }
+
+        html { height: 100%; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding-inline: max(var(--page-pad), calc((100vw - var(--max)) / 2));
+            font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: var(--text);
+            background: linear-gradient(180deg, var(--bg-deep) 0%, #0A0A0A 22%, #161618 58%, #2A2A2C 100%);
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        img { max-width: 100%; display: block; }
+
+        .wrap,
+        .nav-wrap {
+            width: 100%;
+            max-width: var(--max);
+            margin: 0 auto;
+        }
+
+        .nav-shell {
+            position: sticky;
+            top: 16px;
+            z-index: 50;
+            padding-top: 8px;
+        }
+
+        .nav {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 62px;
+            padding: 8px 10px 8px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(18, 21, 26, 0.45);
+            backdrop-filter: blur(22px) saturate(1.35);
+            -webkit-backdrop-filter: blur(22px) saturate(1.35);
+            box-shadow:
+                0 16px 48px rgba(0, 0, 0, 0.28),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.03);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 18px;
+            letter-spacing: 0.04em;
+            padding-left: 2px;
+            z-index: 1;
+        }
+
+        .brand img {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+        }
+
+        .nav-links {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 800;
+            z-index: 1;
+        }
+
+        .nav-links a {
+            padding: 10px 16px;
+            border-radius: 999px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 800;
+            transition: background 140ms ease, opacity 140ms ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.is-active {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: auto;
+            min-height: 44px;
+            padding: 0 20px;
+            border-radius: 999px;
+            background: var(--brand-gradient);
+            color: var(--text);
+            font-size: 15px;
+            font-weight: 800;
+            white-space: nowrap;
+            z-index: 1;
+            box-shadow: 0 8px 22px rgba(160, 107, 255, 0.28);
+        }
+
+        .nav-cta:hover { opacity: 0.95; }
+
+        main {
+            flex: 1;
+            padding: 48px 0 64px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 40px;
+            align-items: center;
+            width: 100%;
+            min-height: min(72vh, 760px);
+        }
+
+        .hero-copy {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-copy-glow {
+            position: absolute;
+            left: 0;
+            top: 42%;
+            width: min(520px, 120%);
+            height: 320px;
+            transform: translateY(-20%);
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(76, 141, 255, 0.28), transparent 68%);
+            filter: blur(8px);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 18px;
+            color: #8EB6FF;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0 0 16px;
+            font-size: clamp(40px, 5.6vw, 64px);
+            font-weight: 800;
+            letter-spacing: -0.045em;
+            line-height: 1.05;
+        }
+
+        .lead {
+            margin: 0 0 28px;
+            max-width: 34rem;
+            color: var(--muted);
+            font-size: 17px;
+            line-height: 1.65;
+        }
+
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 60px;
+            padding: 0 30px;
+            border-radius: 999px;
+            border: none;
+            font: inherit;
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            transition: transform 140ms ease, opacity 140ms ease;
+        }
+
+        .btn-store {
+            background: #fff;
+            color: #0B0D10;
+        }
+
+        .btn-store:hover {
+            transform: translateY(-1px);
+            opacity: 0.94;
+        }
+
+        .store-inactive {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-store.is-inactive {
+            background: rgba(255, 255, 255, 0.14);
+            color: rgba(243, 245, 247, 0.42);
+            cursor: default;
+            pointer-events: none;
+        }
+
+        .store-soon {
+            color: var(--tertiary);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        .mockup-stage {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 560px;
+        }
+
+        .mockup-glow {
+            position: absolute;
+            width: 78%;
+            height: 70%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(242, 92, 162, 0.28), transparent 68%);
+            filter: blur(18px);
+            pointer-events: none;
+        }
+
+        .mockup {
+            position: relative;
+            width: min(100%, 360px);
+            filter: drop-shadow(0 28px 60px rgba(0, 0, 0, 0.55));
+        }
+
+        .mockup img {
+            width: 100%;
+            height: auto;
+            border-radius: 28px;
+        }
+
+        .features {
+            padding: 28px 0 40px;
+        }
+
+        .feature {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 48px;
+            align-items: center;
+            padding: 56px 0;
+        }
+
+        .feature.reverse {
+            grid-template-columns: 0.95fr 1.05fr;
+        }
+
+        .feature.reverse .feature-copy { order: 2; }
+        .feature.reverse .feature-visual { order: 1; }
+
+        .feature-copy,
+        .feature-visual {
+            opacity: 0;
+            transition:
+                opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .feature:not(.reverse) .feature-copy,
+        .feature.reverse .feature-visual {
+            transform: translateX(-56px);
+        }
+
+        .feature:not(.reverse) .feature-visual,
+        .feature.reverse .feature-copy {
+            transform: translateX(56px);
+        }
+
+        .feature-visual {
+            transition-delay: 0.08s;
+        }
+
+        .feature.is-in .feature-copy,
+        .feature.is-in .feature-visual {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .feature-step {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+            color: #8EB6FF;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .feature-copy h2 {
+            margin: 0 0 14px;
+            font-size: clamp(28px, 3.6vw, 42px);
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1.12;
+        }
+
+        .feature-copy p {
+            margin: 0 0 20px;
+            max-width: 34rem;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.65;
+        }
+
+        .feature-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            min-height: 36px;
+            padding: 0 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: rgba(18, 21, 26, 0.72);
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .feature-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .feature-visual .mockup {
+            width: min(100%, 340px);
+        }
+
+        .feature-visual .mockup.mockup-lg {
+            width: min(100%, 408px);
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 18px 0 28px;
+            color: var(--tertiary);
+            font-size: 13px;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a:hover { color: var(--text); }
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .mockup-stage {
+                min-height: auto;
+                order: -1;
+            }
+
+            .mockup { width: min(100%, 300px); }
+
+            .feature,
+            .feature.reverse {
+                grid-template-columns: 1fr;
+                gap: 24px;
+                padding: 36px 0;
+            }
+
+            .feature.reverse .feature-copy,
+            .feature.reverse .feature-visual {
+                order: initial;
+            }
+
+            .feature:not(.reverse) .feature-copy,
+            .feature:not(.reverse) .feature-visual,
+            .feature.reverse .feature-copy,
+            .feature.reverse .feature-visual {
+                transform: translateY(28px);
+            }
+
+            .feature.is-in .feature-copy,
+            .feature.is-in .feature-visual {
+                transform: translateY(0);
+            }
+
+            .feature-visual .mockup {
+                width: min(100%, 300px);
+            }
+
+            .feature-visual .mockup.mockup-lg {
+                width: min(100%, 360px);
+            }
+
+            main { padding-top: 28px; }
+
+            .nav-links {
+                position: static;
+                left: auto;
+                transform: none;
+                margin-left: auto;
+            }
+
+            .nav-links a:not(.is-active):not([href="blog/"]) { display: none; }
+            .nav-cta { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="nav-shell">
+        <div class="nav-wrap">
+            <header class="nav">
+                <a class="brand" href="./">
+                    <img src="ezypaint.png" alt="EzyPaint">
+                    EzyPaint
+                </a>
+                <nav class="nav-links" aria-label="Primary">
+                    <a class="is-active" href="./">Home</a>
+                    <a href="blog/">Blog</a>
+                    <a href="privacy.html">Privacy</a>
+                    <a href="terms.html">Terms</a>
+                </nav>
+                <a class="nav-cta" href="#download">Get App</a>
+            </header>
+        </div>
+    </div>
+
+    <main>
+        <div class="wrap hero">
+            <div class="hero-copy">
+                <div class="hero-copy-glow" aria-hidden="true"></div>
+                <div class="eyebrow">AI Paint Color Visualizer</div>
+                <h1>Try colors<br>before you paint.</h1>
+                <p class="lead">
+                    Snap a photo of a room or exterior, pick a color, and see a realistic preview —
+                    on walls, ceilings, floors, and doors — before you buy a single can.
+                </p>
+                <div class="cta-row" id="download">
+                    <a class="btn btn-store" href="https://apps.apple.com/au/app/ezypaint-ai-color-visualizer/id6752761254">App Store →</a>
+                    <div class="store-inactive">
+                        <span class="btn btn-store is-inactive" aria-disabled="true">Play Store →</span>
+                        <span class="store-soon">Coming soon</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mockup-stage">
+                <div class="mockup-glow" aria-hidden="true"></div>
+                <div class="mockup">
+                    <img src="assets/1-preview.png" alt="EzyPaint color preview of a living room">
+                </div>
+            </div>
+        </div>
+
+        <section class="wrap features" id="features" aria-label="Features">
+            <article class="feature reverse">
+                <div class="feature-copy">
+                    <div class="feature-step">02 — Surfaces</div>
+                    <h2>Paint more than walls.</h2>
+                    <p>
+                        Choose exactly what to recolor — walls, ceilings, floors, or doors —
+                        and test a new look on each surface without touching a brush.
+                    </p>
+                    <div class="feature-pills">
+                        <span class="pill">Walls</span>
+                        <span class="pill">Ceilings &amp; floors</span>
+                        <span class="pill">Doors</span>
+                    </div>
+                </div>
+                <div class="feature-visual">
+                    <div class="mockup">
+                        <img src="assets/2-surfaces.png" alt="EzyPaint surface and color picker">
+                    </div>
+                </div>
+            </article>
+
+            <article class="feature">
+                <div class="feature-copy">
+                    <div class="feature-step">03 — Colors</div>
+                    <h2>Your shade, not a guess.</h2>
+                    <p>
+                        Start from preset colors or enter your own RGB or HEX —
+                        including the swatch name from the can — and preview it on the photo.
+                    </p>
+                    <div class="feature-pills">
+                        <span class="pill">Preset colors</span>
+                        <span class="pill">Custom RGB</span>
+                        <span class="pill">HEX</span>
+                    </div>
+                </div>
+                <div class="feature-visual">
+                    <div class="mockup mockup-lg">
+                        <img src="assets/3-colors.png" alt="EzyPaint custom color editor">
+                    </div>
+                </div>
+            </article>
+
+            <article class="feature reverse">
+                <div class="feature-copy">
+                    <div class="feature-step">04 — History</div>
+                    <h2>Compare ideas side by side.</h2>
+                    <p>
+                        Every preview stays in History, original next to the new color,
+                        so you can decide before the paint goes on the wall.
+                    </p>
+                    <div class="feature-pills">
+                        <span class="pill">Before → after</span>
+                        <span class="pill">Interior &amp; exterior</span>
+                        <span class="pill">Saved previews</span>
+                    </div>
+                </div>
+                <div class="feature-visual">
+                    <div class="mockup">
+                        <img src="assets/4-history.png" alt="EzyPaint history of color previews">
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap footer-inner">
+            <div>© 2026 EzyPaint / Nut AI Pty Ltd</div>
+            <div class="footer-links">
+                <a href="blog/">Blog</a>
+                <a href="../index.html">NutApps</a>
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var items = document.querySelectorAll(".feature");
+            if (!items.length) return;
+
+            if (!("IntersectionObserver" in window)) {
+                items.forEach(function (el) { el.classList.add("is-in"); });
+                return;
+            }
+
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-in");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.28, rootMargin: "0px 0px -8% 0px" });
+
+            items.forEach(function (el) { observer.observe(el); });
+        })();
+    </script>
+</body>
+</html>
