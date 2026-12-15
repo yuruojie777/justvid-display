@@ -285,11 +285,41 @@ main {
     width: 100%;
 }
 
-.content figure.fig-phone {
+.content figure.fig-phone,
+.content figure.fig-app {
     display: flex;
     flex-direction: column;
     align-items: center;
     width: 100%;
+}
+
+.content figure.fig-app img {
+    width: min(100%, 300px);
+    border: 0;
+    background: transparent;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.content .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 10px 0 26px;
+}
+
+.content .compare figure {
+    margin: 0;
+}
+
+.content .compare img {
+    margin: 0;
+    width: 100%;
+}
+
+@media (max-width: 640px) {
+    .content .compare {
+        grid-template-columns: 1fr;
+    }
 }
 
 .content figure.fig-phone .phone-frame {
