@@ -2,9 +2,9 @@
 <html lang="en-US">
 <head>
     <meta charset="UTF-8">
-    <title>EzyPaint — See the color on your walls first</title>
+    <title>EzyPaint — Design your room's colors</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="EzyPaint helps you preview wall colors on a photo of your room before you buy paint — walls, ceilings, floors, and doors.">
+    <meta name="description" content="EzyPaint is an AI paint color visualizer. Design your room's colors and preview interiors and exteriors on a photo before you buy paint.">
     <link rel="icon" href="ezypaint.png?v=2">
     <link rel="apple-touch-icon" href="ezypaint.png?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -210,8 +210,8 @@
         }
 
         h1 {
-            margin: 0 0 16px;
-            max-width: 11ch;
+            margin: 0 0 18px;
+            max-width: 12ch;
             font-size: clamp(42px, 6.2vw, 72px);
             font-weight: 800;
             letter-spacing: -0.045em;
@@ -221,11 +221,12 @@
         }
 
         .lead {
-            margin: 0 0 28px;
-            max-width: 32rem;
-            color: rgba(243, 245, 247, 0.88);
-            font-size: 18px;
-            line-height: 1.65;
+            margin: 0 0 30px;
+            max-width: 36rem;
+            color: rgba(243, 245, 247, 0.92);
+            font-size: clamp(19px, 2.1vw, 24px);
+            line-height: 1.55;
+            font-weight: 500;
             text-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
         }
 
@@ -280,44 +281,35 @@
         }
 
         .preview-section {
-            padding: 72px 0 24px;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 48px;
+            align-items: center;
+            padding: 72px 0 28px;
         }
 
-        .preview-head {
-            max-width: 38rem;
-            margin-bottom: 36px;
+        .preview-section .feature-copy {
+            order: 2;
         }
 
-        .preview-head .feature-step {
-            margin-bottom: 14px;
-        }
-
-        .preview-head h2 {
-            margin: 0 0 12px;
-            font-size: clamp(28px, 3.6vw, 42px);
-            font-weight: 800;
-            letter-spacing: -0.03em;
-            line-height: 1.12;
-        }
-
-        .preview-head p {
-            margin: 0;
-            color: var(--muted);
-            font-size: 16px;
-            line-height: 1.65;
+        .preview-section .feature-visual {
+            order: 1;
+            justify-content: flex-start;
         }
 
         .mockup-stage {
             position: relative;
             display: flex;
-            justify-content: center;
+            justify-content: flex-start;
             align-items: center;
-            min-height: 560px;
-            padding: 12px 0 8px;
+            width: 100%;
+            min-height: 620px;
+            padding: 8px 0 20px;
         }
 
         .mockup-glow {
             position: absolute;
+            left: 8%;
             width: 78%;
             height: 70%;
             border-radius: 50%;
@@ -330,12 +322,12 @@
             position: relative;
             display: flex;
             align-items: flex-end;
-            justify-content: center;
-            gap: 8px;
-            width: min(100%, 560px);
+            justify-content: flex-start;
+            gap: 10px;
+            width: min(100%, 640px);
             padding-bottom: 28px;
             opacity: 0;
-            transform: translateY(28px);
+            transform: translateX(-40px);
             transition:
                 opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
                 transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
@@ -343,7 +335,20 @@
 
         .preview-section.is-in .hero-phones {
             opacity: 1;
-            transform: translateY(0);
+            transform: translateX(0);
+        }
+
+        .preview-section.is-in .feature-copy {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .preview-section .feature-copy {
+            opacity: 0;
+            transform: translateX(40px);
+            transition:
+                opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .hero-phone {
@@ -364,7 +369,7 @@
         }
 
         .hero-phone.is-after {
-            width: 54%;
+            width: 56%;
             transform: rotate(4deg);
             z-index: 2;
             animation: phone-float 5.5s ease-in-out infinite;
@@ -372,7 +377,7 @@
 
         .ba-chip {
             position: absolute;
-            left: 50%;
+            left: 46%;
             bottom: 0;
             z-index: 3;
             display: inline-flex;
@@ -405,7 +410,7 @@
 
         .mockup {
             position: relative;
-            width: min(100%, 340px);
+            width: min(100%, 360px);
             filter: drop-shadow(0 28px 60px rgba(0, 0, 0, 0.55));
         }
 
@@ -415,19 +420,19 @@
         }
 
         .features {
-            padding: 28px 0 40px;
+            padding: 12px 0 40px;
         }
 
         .feature {
             display: grid;
-            grid-template-columns: 1.05fr 0.95fr;
+            grid-template-columns: 0.92fr 1.08fr;
             gap: 48px;
             align-items: center;
             padding: 56px 0;
         }
 
         .feature.reverse {
-            grid-template-columns: 0.95fr 1.05fr;
+            grid-template-columns: 1.08fr 0.92fr;
         }
 
         .feature.reverse .feature-copy { order: 2; }
@@ -512,8 +517,12 @@
         .feature-visual {
             position: relative;
             display: flex;
-            justify-content: center;
+            justify-content: flex-end;
             align-items: center;
+        }
+
+        .feature.reverse .feature-visual {
+            justify-content: flex-start;
         }
 
         .feature-visual .mockup {
@@ -570,19 +579,49 @@
             }
 
             h1 {
-                max-width: 12ch;
+                max-width: 14ch;
+            }
+
+            .lead {
+                font-size: 18px;
             }
 
             .preview-section {
-                padding-top: 48px;
+                grid-template-columns: 1fr;
+                gap: 28px;
+                padding: 48px 0 16px;
+            }
+
+            .preview-section .feature-copy,
+            .preview-section .feature-visual {
+                order: initial;
+            }
+
+            .preview-section .feature-visual {
+                justify-content: center;
+            }
+
+            .preview-section .feature-copy {
+                transform: translateY(24px);
+            }
+
+            .preview-section .hero-phones {
+                transform: translateY(24px);
+            }
+
+            .preview-section.is-in .feature-copy,
+            .preview-section.is-in .hero-phones {
+                transform: translateY(0);
             }
 
             .mockup-stage {
                 min-height: auto;
+                justify-content: center;
             }
 
             .hero-phones {
-                width: min(100%, 420px);
+                width: min(100%, 520px);
+                justify-content: center;
             }
 
             .mockup { width: min(100%, 300px); }
@@ -595,8 +634,16 @@
             }
 
             .feature.reverse .feature-copy,
-            .feature.reverse .feature-visual {
+            .feature.reverse .feature-visual,
+            .feature:not(.reverse) .feature-copy,
+            .feature:not(.reverse) .feature-visual {
                 order: initial;
+            }
+
+            .feature .feature-visual,
+            .feature.reverse .feature-visual {
+                justify-content: center;
+                order: -1;
             }
 
             .feature:not(.reverse) .feature-copy,
@@ -646,6 +693,7 @@
             }
 
             .hero-phones,
+            .preview-section .feature-copy,
             .feature-copy,
             .feature-visual {
                 opacity: 1;
@@ -686,10 +734,10 @@
             <div class="hero-shade" aria-hidden="true"></div>
             <div class="hero-copy">
                 <div class="hero-brand">EzyPaint</div>
-                <h1>See the color on your walls first.</h1>
+                <h1>Design your room's colors.</h1>
                 <p class="lead">
-                    A soft blue can change the whole room. Snap a photo, try the shade,
-                    and decide before you buy the paint.
+                    EzyPaint is an AI paint color visualizer. Snap a photo and preview
+                    colors on interiors and exteriors before you buy a single can.
                 </p>
                 <div class="cta-row" id="download">
                     <a class="btn btn-store" href="https://ezypaint.onelink.me/vsMo/web">Install →</a>
@@ -698,32 +746,39 @@
         </section>
 
         <section class="wrap preview-section" id="preview" aria-label="App preview">
-            <div class="preview-head">
+            <div class="feature-visual">
+                <div class="mockup-stage">
+                    <div class="mockup-glow" aria-hidden="true"></div>
+                    <div class="hero-phones" aria-label="Before and after paint preview">
+                        <div class="hero-phone is-before">
+                            <img src="assets/mockup1-before.png" alt="Living room photo before painting">
+                        </div>
+                        <div class="hero-phone is-after">
+                            <img src="assets/mockup1-after.png" alt="Same living room with a blue wall color preview">
+                        </div>
+                        <div class="ba-chip" aria-hidden="true">
+                            Before <span>→</span> After
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="feature-copy">
                 <div class="feature-step">01 — Preview</div>
                 <h2>Try it on your own photo.</h2>
                 <p>
-                    Upload a room shot and compare before and after — the same space,
-                    a new wall color, no paint yet.
+                    Upload a room or exterior shot and compare before and after —
+                    the same space, a new color, no paint yet.
                 </p>
-            </div>
-            <div class="mockup-stage">
-                <div class="mockup-glow" aria-hidden="true"></div>
-                <div class="hero-phones" aria-label="Before and after paint preview">
-                    <div class="hero-phone is-before">
-                        <img src="assets/mockup1-before.png" alt="Living room photo before painting">
-                    </div>
-                    <div class="hero-phone is-after">
-                        <img src="assets/mockup1-after.png" alt="Same living room with a blue wall color preview">
-                    </div>
-                    <div class="ba-chip" aria-hidden="true">
-                        Before <span>→</span> After
-                    </div>
+                <div class="feature-pills">
+                    <span class="pill">Interior</span>
+                    <span class="pill">Exterior</span>
+                    <span class="pill">Before → after</span>
                 </div>
             </div>
         </section>
 
         <section class="wrap features" id="features" aria-label="Features">
-            <article class="feature reverse">
+            <article class="feature">
                 <div class="feature-copy">
                     <div class="feature-step">02 — Surfaces</div>
                     <h2>Paint more than walls.</h2>
@@ -744,7 +799,7 @@
                 </div>
             </article>
 
-            <article class="feature">
+            <article class="feature reverse">
                 <div class="feature-copy">
                     <div class="feature-step">03 — Colors</div>
                     <h2>Your shade, not a guess.</h2>
@@ -765,7 +820,7 @@
                 </div>
             </article>
 
-            <article class="feature reverse">
+            <article class="feature">
                 <div class="feature-copy">
                     <div class="feature-step">04 — History</div>
                     <h2>Compare ideas side by side.</h2>
