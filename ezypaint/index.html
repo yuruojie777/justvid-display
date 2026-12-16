@@ -967,21 +967,25 @@
                 return;
             }
 
+            // Each set lasts 10s: before 5s → after 5s → next set.
+            var beforeHoldMs = 5000;
+            var afterHoldMs = 5000;
+
             function tick() {
                 if (!showingAfter) {
                     showingAfter = true;
                     show(setIndex, "after");
-                    window.setTimeout(tick, 2800);
+                    window.setTimeout(tick, afterHoldMs);
                     return;
                 }
 
                 showingAfter = false;
                 setIndex = (setIndex + 1) % setCount;
                 show(setIndex, "before");
-                window.setTimeout(tick, 2200);
+                window.setTimeout(tick, beforeHoldMs);
             }
 
-            window.setTimeout(tick, 2200);
+            window.setTimeout(tick, beforeHoldMs);
         })();
     </script>
 </body>
