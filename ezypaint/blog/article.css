@@ -336,6 +336,34 @@ main {
         #050607;
 }
 
+.content .compare-facade {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(12px, 2vw, 20px);
+    align-items: stretch;
+    margin: 14px 0 28px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.content .compare-facade figure {
+    margin: 0;
+}
+
+.content .compare-facade img {
+    width: 100%;
+    margin: 0;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: none;
+    background: transparent;
+}
+
+.content .compare-facade figcaption {
+    margin-top: 10px;
+}
+
 .content .compare figure {
     margin: 0;
     display: flex;
@@ -359,6 +387,11 @@ main {
     .content .compare {
         grid-template-columns: 1fr;
         gap: 24px;
+    }
+
+    .content .compare-facade {
+        grid-template-columns: 1fr;
+        gap: 18px;
     }
 
     .content .compare img,
