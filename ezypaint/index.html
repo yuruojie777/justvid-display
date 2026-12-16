@@ -88,12 +88,17 @@
             letter-spacing: 0.04em;
             padding-left: 2px;
             z-index: 1;
+            flex-shrink: 0;
         }
 
         .brand img {
             width: 34px;
             height: 34px;
             border-radius: 10px;
+        }
+
+        .brand-name {
+            white-space: nowrap;
         }
 
         .nav-links {
@@ -755,15 +760,34 @@
                 line-height: 1.55;
             }
 
+            .brand-name {
+                display: none;
+            }
+
             .nav-links {
                 position: static;
                 left: auto;
                 transform: none;
                 margin-left: auto;
+                gap: 2px;
             }
 
-            .nav-links a:not(.is-active):not([href="blog/"]) { display: none; }
-            .nav-cta { margin-left: 0; }
+            .nav-links a {
+                padding: 8px 10px;
+                font-size: 14px;
+            }
+
+            .nav-links a[href="privacy.html"],
+            .nav-links a[href="terms.html"] {
+                display: none;
+            }
+
+            .nav-cta {
+                margin-left: 0;
+                min-height: 40px;
+                padding: 0 14px;
+                font-size: 13px;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -799,7 +823,7 @@
             <header class="nav">
                 <a class="brand" href="./">
                     <img src="ezypaint.png?v=2" alt="EzyPaint">
-                    EzyPaint
+                    <span class="brand-name">EzyPaint</span>
                 </a>
                 <nav class="nav-links" aria-label="Primary">
                     <a class="is-active" href="./">Home</a>

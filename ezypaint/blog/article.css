@@ -502,15 +502,34 @@ footer {
 .footer-links a:hover { color: var(--text); }
 
 @media (max-width: 720px) {
+    .brand-text {
+        display: none;
+    }
+
     .nav-links {
         position: static;
         left: auto;
         transform: none;
         margin-left: auto;
+        gap: 2px;
     }
 
-            .nav-links a:not(.is-active) { display: none; }
-            .nav-cta { margin-left: 0; }
-            .brand-tag { font-size: 10px; }
-            .content { font-size: 16px; }
+    .nav-links a {
+        padding: 8px 10px;
+        font-size: 14px;
+    }
+
+    .nav-links a[href$="privacy.html"],
+    .nav-links a[href$="terms.html"] {
+        display: none;
+    }
+
+    .nav-cta {
+        margin-left: 0;
+        min-height: 40px;
+        padding: 0 14px;
+        font-size: 13px;
+    }
+
+    .content { font-size: 16px; }
 }
