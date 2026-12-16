@@ -1,6 +1,35 @@
 (function () {
   var APP_URL = "https://ezypaint.onelink.me/vsMo/web";
   var MODAL_ID = "ezypaint-get-app-modal";
+  var lastPlacement = "unknown";
+
+  function track(eventName, params) {
+    var payload = params || {};
+    try {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", eventName, payload);
+        return;
+      }
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(Object.assign({ event: eventName }, payload));
+    } catch (err) {
+      /* ignore analytics errors */
+    }
+  }
+
+  function placementOf(el) {
+    if (!el) return "unknown";
+    var explicit = (el.getAttribute("data-get-app-placement") || "").trim();
+    if (explicit) return explicit;
+    if (el.classList.contains("nav-cta") || el.closest(".nav, .nav-shell, header.nav")) {
+      return "header";
+    }
+    if (el.closest(".cta-box")) return "post_cta";
+    if (el.closest(".hero-copy, .hero-scene") || el.closest("#download")) {
+      return "home_hero";
+    }
+    return "other";
+  }
 
   function scriptBase() {
     var script = document.currentScript;
@@ -63,7 +92,7 @@
       '  <h2 class="gap-title" id="ezypaint-get-app-title">Get EzyPaint</h2>',
       '  <p class="gap-copy">Scan this QR code with your phone to install the app.</p>',
       '  <div class="gap-qr"><img alt="QR code to download EzyPaint" width="192" height="192"></div>',
-      '  <a class="gap-link" href="' + APP_URL + '" target="_blank" rel="noopener">Open download link</a>',
+      '  <a class="gap-link" href="' + APP_URL + '" target="_blank" rel="noopener" data-get-app-modal-link>Open download link</a>',
       "</div>"
     ].join("");
 
@@ -73,6 +102,15 @@
     modal.addEventListener("click", function (event) {
       if (event.target && event.target.hasAttribute("data-gap-close")) {
         closeModal();
+        return;
+      }
+      if (event.target && event.target.closest("[data-get-app-modal-link]")) {
+        track("get_app_click", {
+          placement: lastPlacement,
+          page_path: location.pathname,
+          device: "desktop",
+          action: "modal_link"
+        });
       }
     });
 
@@ -97,8 +135,21 @@
   }
 
   function handleGetApp(event) {
-    var url = (event.currentTarget.getAttribute("data-get-app-url") || APP_URL).trim();
-    if (isMobile()) {
+    var el = event.currentTarget;
+    var url = (el.getAttribute("data-get-app-url") || APP_URL).trim();
+    var placement = placementOf(el);
+    var mobile = isMobile();
+    lastPlacement = placement;
+
+    track("get_app_click", {
+      placement: placement,
+      page_path: location.pathname,
+      link_text: (el.textContent || "").replace(/\s+/g, " ").trim(),
+      device: mobile ? "mobile" : "desktop",
+      action: mobile ? "redirect" : "open_modal"
+    });
+
+    if (mobile) {
       window.location.href = url;
       return;
     }
