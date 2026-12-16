@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #0B0D10;
+            --bg: #1A1A1C;
             --bg-elevated: #12151A;
             --bg-muted: #1A1F27;
             --border: #2A313C;
@@ -25,9 +25,15 @@
             --nav-max: 1120px;
             --page-pad: clamp(20px, 3vw, 40px);
             --brand-gradient: linear-gradient(90deg, #4C8DFF 0%, #A06BFF 50%, #F25CA2 100%);
+            --page-gray: #1A1A1C;
         }
 
         * { box-sizing: border-box; }
+
+        html {
+            height: 100%;
+            background: var(--page-gray);
+        }
 
         body {
             margin: 0;
@@ -35,9 +41,7 @@
             padding-inline: max(var(--page-pad), calc((100vw - var(--nav-max)) / 2));
             font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             color: var(--text);
-            background:
-                radial-gradient(820px 420px at 50% -12%, rgba(160, 107, 255, 0.16), transparent 58%),
-                var(--bg);
+            background: var(--page-gray);
             display: flex;
             flex-direction: column;
         }
@@ -90,6 +94,7 @@
             font-size: 18px;
             letter-spacing: 0.04em;
             z-index: 1;
+            flex-shrink: 0;
         }
 
         .brand img {
@@ -98,24 +103,8 @@
             border-radius: 10px;
         }
 
-        .brand-text {
-            display: flex;
-            flex-direction: column;
-            gap: 1px;
-            line-height: 1.15;
-        }
-
         .brand-name {
-            font-size: 18px;
-            font-weight: 800;
-            letter-spacing: 0.04em;
-        }
-
-        .brand-tag {
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 0.01em;
-            color: var(--muted);
+            white-space: nowrap;
         }
 
         .nav-links {
@@ -277,7 +266,7 @@
 
         .footer-links a:hover { color: var(--text); }
 
-        @media (max-width: 720px) {
+        @media (max-width: 900px) {
             .post {
                 grid-template-columns: 88px minmax(0, 1fr);
                 gap: 14px;
@@ -289,7 +278,7 @@
                 border-radius: 14px;
             }
 
-            .brand-text {
+            .brand-name {
                 display: none;
             }
 
@@ -345,10 +334,7 @@
             <header class="nav">
                 <a class="brand" href="../">
                     <img src="../ezypaint.png?v=2" alt="EzyPaint">
-                    <span class="brand-text">
-                        <span class="brand-name">EzyPaint</span>
-                        <span class="brand-tag">AI Paint Color Visualizer</span>
-                    </span>
+                    <span class="brand-name">EzyPaint</span>
                 </a>
                 <nav class="nav-links" aria-label="Primary">
                     <a href="../">Home</a>

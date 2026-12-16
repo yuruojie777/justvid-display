@@ -2,147 +2,91 @@
 <html lang="en-US">
 <head>
     <meta charset="UTF-8">
-    <title>EzyPaint - Privacy Policy</title>
+    <title>EzyPaint — Privacy Policy</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Privacy Policy for EzyPaint by Nut AI Pty Ltd.">
     <link rel="icon" href="ezypaint.png?v=2">
     <link rel="apple-touch-icon" href="ezypaint.png?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css">
     <style>
-        body {
-            margin: 0;
-            font-family: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            background: #0B0D10;
-            color: #F3F5F7;
-        }
-
-        a {
-            color: #8EB6FF;
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        header {
-            border-bottom: 1px solid #2A313C;
-            background: #0B0D10;
-        }
-
-        .container {
+        .legal-wrap {
+            width: 100%;
             max-width: 900px;
             margin: 0 auto;
-            padding: 0 16px;
         }
 
-        .nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 12px 0;
+        .legal-wrap h1 {
+            margin: 0 0 8px;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+
+        .legal-wrap .subtitle {
+            margin: 0 0 24px;
+            color: var(--muted);
             font-size: 14px;
         }
 
-        .brand-lockup {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            color: inherit;
-        }
-
-        .brand-lockup img {
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
-            display: block;
-        }
-
-        main {
-            padding: 24px 0 48px;
-        }
-
-        h1 {
-            font-size: 26px;
-            margin-bottom: 6px;
-        }
-
-        .subtitle {
-            font-size: 13px;
-            color: #9AA3B2;
-            margin-bottom: 20px;
-        }
-
-        .muted {
-            color: #9AA3B2;
-            font-size: 13px;
-        }
-
-        .footer {
-            border-top: 1px solid #2A313C;
-            padding: 16px 0 28px;
-            font-size: 13px;
-            color: #9AA3B2;
-        }
-
-        .footer-inner {
-            display: flex;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
         .policy-body {
-            border-radius: 16px;
-            border: 1px solid #2A313C;
-            padding: 20px 16px;
-            background: #0B0D10;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            padding: 22px 18px;
+            background: rgba(18, 21, 26, 0.55);
         }
 
         .policy-body pre {
+            margin: 0;
             white-space: pre-wrap;
             word-wrap: break-word;
             font-family: inherit;
             font-size: 14px;
             line-height: 1.65;
+            color: var(--text);
         }
 
-        @media (max-width: 640px) {
-            .nav {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 8px;
-            }
+        .legal-links {
+            margin-top: 22px;
+            font-size: 14px;
+            color: var(--muted);
         }
+
+        .legal-links a {
+            color: #8EB6FF;
+            font-weight: 700;
+        }
+
+        .legal-links a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
-<header>
-    <div class="container nav">
-        <a class="brand-lockup" href="index.html">
-            <img src="ezypaint.png?v=2" alt="EzyPaint">
-            <span>
-                <strong>EzyPaint</strong>
-                <span class="muted"> · Privacy Policy</span>
-            </span>
-        </a>
-        <nav>
-            <a href="index.html">Home</a>
-            &nbsp;·&nbsp;
-            <a href="terms.html">Terms</a>
-        </nav>
-    </div>
-</header>
-
-<main>
-    <div class="container">
-        <h1>Privacy Policy</h1>
-        <div class="subtitle">
-            Last updated: <strong>2026-12-14</strong>
+    <div class="nav-shell">
+        <div class="nav-wrap">
+            <header class="nav">
+                <a class="brand" href="./">
+                    <img src="ezypaint.png?v=2" alt="EzyPaint">
+                    <span class="brand-name">EzyPaint</span>
+                </a>
+                <nav class="nav-links" aria-label="Primary">
+                    <a href="./">Home</a>
+                    <a href="blog/">Blog</a>
+                    <a class="is-active" href="privacy.html">Privacy</a>
+                    <a href="terms.html">Terms</a>
+                </nav>
+                <a class="nav-cta" href="https://ezypaint.onelink.me/vsMo/web" data-get-app>Get App</a>
+            </header>
         </div>
+    </div>
 
-        <div class="policy-body">
+    <main class="site-main">
+        <div class="legal-wrap">
+            <h1>Privacy Policy</h1>
+            <div class="subtitle">Last updated: <strong>2026-12-14</strong></div>
+
+            <div class="policy-body">
 <pre>The Application respects and protects the personal privacy of all users of the Service. In order to provide you with a more accurate and personalized service, the Application will use and disclose your personal information in accordance with this Privacy Policy. However, the Application will treat such information with a high degree of diligence and duty of care. Except as otherwise provided in this Privacy Policy, the Application will not disclose such information to the public or provide it to third parties without your prior permission. The Application may update this Privacy Policy from time to time. By agreeing to the Service Use Agreement, you are deemed to have agreed to this Privacy Policy in its entirety. This Privacy Policy is an integral part of this Application Service Use Agreement.
 1. Scope of application
 (a) When you use the Application Web Service, or access the Application, the Application automatically receives and records information about you on the Application, including, but not limited to, your interaction data, IP address, language of system, date and time of access, hardware and software feature information, and other data.
@@ -182,25 +126,26 @@ The Application will not sell or trade your personal information in any way with
 (c) Please protect your personal information properly and provide it to others only when necessary. If you discover that your personal information has been compromised, especially your application user name and password, please contact the application customer service immediately so that the application can take appropriate measures.
 
 Contact: ziming@nutai.com.au</pre>
-        </div>
+            </div>
 
-        <p style="margin-top: 20px; font-size: 13px;">
-            <a href="index.html">← Back to Home</a>
-            &nbsp;&nbsp;|&nbsp;&nbsp;
-            <a href="terms.html">View Terms of Use</a>
-        </p>
-    </div>
-</main>
-
-<footer class="footer">
-    <div class="container footer-inner">
-        <div>© 2026 EzyPaint / Nut AI Pty Ltd. All rights reserved.</div>
-        <div>
-            <a href="privacy.html">Privacy Policy</a>
-            &nbsp;·&nbsp;
-            <a href="terms.html">Terms of Use</a>
+            <p class="legal-links">
+                <a href="./">← Back to Home</a>
+                &nbsp;&nbsp;|&nbsp;&nbsp;
+                <a href="terms.html">View Terms of Use</a>
+            </p>
         </div>
-    </div>
-</footer>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <div>© 2026 EzyPaint / Nut AI Pty Ltd</div>
+            <div class="footer-links">
+                <a href="blog/">Blog</a>
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+            </div>
+        </div>
+    </footer>
+    <script src="js/get-app.js" defer></script>
 </body>
 </html>

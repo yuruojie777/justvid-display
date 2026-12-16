@@ -1,0 +1,211 @@
+:root {
+    --bg: #121214;
+    --bg-elevated: #12151A;
+    --bg-muted: #1A1F27;
+    --border: #2A313C;
+    --text: #F3F5F7;
+    --muted: #9AA3B2;
+    --tertiary: #6B7380;
+    --max: 1120px;
+    --page-pad: clamp(20px, 3vw, 40px);
+    --brand-gradient: linear-gradient(90deg, #4C8DFF 0%, #A06BFF 50%, #F25CA2 100%);
+    --page-gray: #1A1A1C;
+}
+
+* { box-sizing: border-box; }
+
+html {
+    height: 100%;
+    background: var(--page-gray);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding-inline: max(var(--page-pad), calc((100vw - var(--max)) / 2));
+    font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--text);
+    background: var(--page-gray);
+    display: flex;
+    flex-direction: column;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+.wrap,
+.nav-wrap {
+    width: 100%;
+    max-width: var(--max);
+    margin: 0 auto;
+}
+
+.nav-shell {
+    position: sticky;
+    top: 16px;
+    z-index: 50;
+    padding-top: 8px;
+}
+
+.nav {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 62px;
+    padding: 8px 10px 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(18, 21, 26, 0.45);
+    backdrop-filter: blur(22px) saturate(1.35);
+    -webkit-backdrop-filter: blur(22px) saturate(1.35);
+    box-shadow:
+        0 16px 48px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: 0.04em;
+    padding-left: 2px;
+    z-index: 1;
+    flex-shrink: 0;
+}
+
+.brand img {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+}
+
+.brand-name {
+    white-space: nowrap;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    line-height: 1.15;
+}
+
+.brand-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--muted);
+}
+
+.nav-links {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    z-index: 1;
+}
+
+.nav-links a {
+    padding: 10px 16px;
+    border-radius: 999px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    transition: background 140ms ease, opacity 140ms ease;
+}
+
+.nav-links a:hover,
+.nav-links a.is-active {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: var(--brand-gradient);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 800;
+    white-space: nowrap;
+    z-index: 1;
+    box-shadow: 0 8px 22px rgba(160, 107, 255, 0.28);
+}
+
+.nav-cta:hover { opacity: 0.95; }
+
+.site-main {
+    flex: 1;
+    padding: 40px 0 64px;
+}
+
+.site-footer {
+    border-top: 1px solid var(--border);
+    padding: 18px 0 28px;
+    color: var(--tertiary);
+    font-size: 13px;
+}
+
+.site-footer .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.site-footer .footer-links {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.site-footer .footer-links a:hover {
+    color: var(--text);
+}
+
+@media (max-width: 900px) {
+    .brand-name,
+    .brand-text {
+        display: none;
+    }
+
+    .nav-links {
+        position: static;
+        left: auto;
+        transform: none;
+        margin-left: auto;
+        gap: 2px;
+    }
+
+    .nav-links a {
+        padding: 8px 10px;
+        font-size: 14px;
+    }
+
+    .nav-links a[href$="privacy.html"],
+    .nav-links a[href$="terms.html"] {
+        display: none;
+    }
+
+    .nav-cta {
+        margin-left: 0;
+        min-height: 40px;
+        padding: 0 14px;
+        font-size: 13px;
+    }
+}
