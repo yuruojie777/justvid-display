@@ -280,7 +280,7 @@
 
         .lead {
             position: relative;
-            z-index: 0;
+            z-index: 1;
             margin: 0 0 30px;
             max-width: 36rem;
             padding: 14px 18px 14px 16px;
@@ -289,26 +289,31 @@
             line-height: 1.55;
             font-weight: 500;
             text-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
-            isolation: isolate;
         }
 
-        .lead::before {
-            content: "";
+        .lead-frost {
             position: absolute;
             inset: 0;
             z-index: -1;
             border-radius: 18px;
+            overflow: hidden;
+            pointer-events: none;
+            -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 46%, transparent 100%);
+            mask-image: linear-gradient(90deg, #000 0%, #000 46%, transparent 100%);
+        }
+
+        .lead-frost::before {
+            content: "";
+            position: absolute;
+            inset: 0;
             background: linear-gradient(
                 90deg,
-                rgba(10, 14, 20, 0.42) 0%,
-                rgba(10, 14, 20, 0.22) 48%,
-                rgba(10, 14, 20, 0) 100%
+                rgba(26, 26, 28, 0.58) 0%,
+                rgba(26, 26, 28, 0.32) 55%,
+                rgba(26, 26, 28, 0.08) 100%
             );
-            backdrop-filter: blur(18px) saturate(1.15);
-            -webkit-backdrop-filter: blur(18px) saturate(1.15);
-            -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 42%, transparent 100%);
-            mask-image: linear-gradient(90deg, #000 0%, #000 42%, transparent 100%);
-            pointer-events: none;
+            backdrop-filter: blur(22px) saturate(1.2);
+            -webkit-backdrop-filter: blur(22px) saturate(1.2);
         }
 
         .cta-row {
@@ -853,6 +858,7 @@
                 <div class="hero-brand">EzyPaint</div>
                 <h1>Design your room's colors.</h1>
                 <p class="lead">
+                    <span class="lead-frost" aria-hidden="true"></span>
                     EzyPaint is an AI paint color visualizer. Snap a photo and preview
                     colors on interiors and exteriors before you buy a single can.
                 </p>
