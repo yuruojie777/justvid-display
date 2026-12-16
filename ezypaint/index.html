@@ -159,17 +159,51 @@
             isolation: isolate;
         }
 
+        .hero-slides {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
         .hero-media {
             position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: 58% 38%;
-            transform: scale(1.06);
-            filter: brightness(1.12) contrast(1.02) saturate(1.05);
-            animation: hero-drift 18s ease-in-out infinite alternate;
+            object-position: center 40%;
+            transform: scale(1.04);
+            filter: brightness(1.1) contrast(1.02) saturate(1.04);
+            opacity: 0;
+            transition: opacity 1.15s ease;
             z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero-media.is-active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .hero-media.is-active.is-after {
+            animation: hero-drift 14s ease-in-out infinite alternate;
+        }
+
+        .hero-phase {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            text-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+        }
+
+        .hero-phase span {
+            color: #B7D0FF;
         }
 
         .hero-shade {
@@ -686,6 +720,7 @@
 
             .hero-media {
                 transform: none;
+                transition: none;
             }
 
             .hero-phone.is-after {
@@ -723,16 +758,18 @@
     </div>
 
     <main>
-        <section class="hero-scene" aria-label="EzyPaint hero">
-            <img
-                class="hero-media"
-                src="assets/hero-blue-living-room.jpg"
-                alt="Warm living room with soft blue walls, a sofa, timber floors, and afternoon light"
-                width="1920"
-                height="1080"
-            >
+        <section class="hero-scene" aria-label="EzyPaint hero" data-hero-slideshow>
+            <div class="hero-slides" aria-hidden="true">
+                <img class="hero-media is-active" data-set="0" data-phase="before" src="assets/hero-set1-before.jpg" alt="" width="1920" height="1080">
+                <img class="hero-media" data-set="0" data-phase="after" src="assets/hero-set1-after.jpg" alt="" width="1920" height="1080">
+                <img class="hero-media" data-set="1" data-phase="before" src="assets/hero-set2-before.jpg" alt="" width="1920" height="1080">
+                <img class="hero-media" data-set="1" data-phase="after" src="assets/hero-set2-after.jpg" alt="" width="1920" height="1080">
+                <img class="hero-media" data-set="2" data-phase="before" src="assets/hero-set3-before.jpg" alt="" width="1920" height="1080">
+                <img class="hero-media" data-set="2" data-phase="after" src="assets/hero-set3-after.jpg" alt="" width="1920" height="1080">
+            </div>
             <div class="hero-shade" aria-hidden="true"></div>
             <div class="hero-copy">
+                <div class="hero-phase" data-hero-phase>Before <span>→</span> After</div>
                 <div class="hero-brand">EzyPaint</div>
                 <h1>Design your room's colors.</h1>
                 <p class="lead">
@@ -858,23 +895,68 @@
     <script>
         (function () {
             var items = document.querySelectorAll(".feature, .preview-section");
-            if (!items.length) return;
+            if (items.length) {
+                if (!("IntersectionObserver" in window)) {
+                    items.forEach(function (el) { el.classList.add("is-in"); });
+                } else {
+                    var observer = new IntersectionObserver(function (entries) {
+                        entries.forEach(function (entry) {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add("is-in");
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    }, { threshold: 0.22, rootMargin: "0px 0px -8% 0px" });
+                    items.forEach(function (el) { observer.observe(el); });
+                }
+            }
 
-            if (!("IntersectionObserver" in window)) {
-                items.forEach(function (el) { el.classList.add("is-in"); });
+            var root = document.querySelector("[data-hero-slideshow]");
+            if (!root) return;
+
+            var slides = Array.prototype.slice.call(root.querySelectorAll(".hero-media"));
+            var phaseLabel = root.querySelector("[data-hero-phase]");
+            var setCount = 3;
+            var setIndex = 0;
+            var showingAfter = false;
+            var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+            function show(set, phase) {
+                slides.forEach(function (img) {
+                    var active = img.getAttribute("data-set") === String(set)
+                        && img.getAttribute("data-phase") === phase;
+                    img.classList.toggle("is-active", active);
+                    img.classList.toggle("is-after", active && phase === "after");
+                });
+                if (phaseLabel) {
+                    phaseLabel.innerHTML = phase === "after"
+                        ? 'After <span>color applied</span>'
+                        : 'Before <span>→</span> After';
+                }
+            }
+
+            show(0, "before");
+
+            if (reduceMotion) {
+                show(0, "after");
                 return;
             }
 
-            var observer = new IntersectionObserver(function (entries) {
-                entries.forEach(function (entry) {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("is-in");
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.22, rootMargin: "0px 0px -8% 0px" });
+            function tick() {
+                if (!showingAfter) {
+                    showingAfter = true;
+                    show(setIndex, "after");
+                    window.setTimeout(tick, 2800);
+                    return;
+                }
 
-            items.forEach(function (el) { observer.observe(el); });
+                showingAfter = false;
+                setIndex = (setIndex + 1) % setCount;
+                show(setIndex, "before");
+                window.setTimeout(tick, 2200);
+            }
+
+            window.setTimeout(tick, 2200);
         })();
     </script>
 </body>
