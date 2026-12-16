@@ -162,7 +162,6 @@
             margin-bottom: -1px;
             min-height: min(100svh, 920px);
             overflow: hidden;
-            isolation: isolate;
             background: var(--page-gray);
         }
 
@@ -248,7 +247,6 @@
                 calc(108px + env(safe-area-inset-top, 0px))
                 var(--page-pad)
                 clamp(48px, 8vh, 88px);
-            animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
         .hero-brand {
@@ -288,26 +286,20 @@
         .lead-frost {
             position: absolute;
             inset: 0;
-            z-index: -1;
+            z-index: 0;
             border-radius: 18px;
             overflow: hidden;
             pointer-events: none;
-            -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 46%, transparent 100%);
-            mask-image: linear-gradient(90deg, #000 0%, #000 46%, transparent 100%);
+            -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 50%, transparent 100%);
+            mask-image: linear-gradient(90deg, #000 0%, #000 50%, transparent 100%);
+            -webkit-backdrop-filter: blur(28px) saturate(1.35);
+            backdrop-filter: blur(28px) saturate(1.35);
+            background: rgba(255, 255, 255, 0.14);
         }
 
-        .lead-frost::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                90deg,
-                rgba(26, 26, 28, 0.58) 0%,
-                rgba(26, 26, 28, 0.32) 55%,
-                rgba(26, 26, 28, 0.08) 100%
-            );
-            backdrop-filter: blur(22px) saturate(1.2);
-            -webkit-backdrop-filter: blur(22px) saturate(1.2);
+        .lead-text {
+            position: relative;
+            z-index: 1;
         }
 
         .cta-row {
@@ -350,14 +342,8 @@
         }
 
         @keyframes hero-rise {
-            from {
-                opacity: 0;
-                transform: translateY(18px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
         .preview-section {
@@ -846,8 +832,10 @@
                 <h1>Design your room's colors.</h1>
                 <p class="lead">
                     <span class="lead-frost" aria-hidden="true"></span>
-                    EzyPaint is an AI paint color visualizer. Snap a photo and preview
-                    colors on interiors and exteriors before you buy a single can.
+                    <span class="lead-text">
+                        EzyPaint is an AI paint color visualizer. Snap a photo and preview
+                        colors on interiors and exteriors before you buy a single can.
+                    </span>
                 </p>
                 <div class="cta-row" id="download">
                     <a class="btn btn-store" href="https://ezypaint.onelink.me/vsMo/web" data-get-app>Install →</a>
