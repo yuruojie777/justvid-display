@@ -130,6 +130,25 @@ img { max-width: 100%; display: block; }
     background: rgba(255, 255, 255, 0.08);
 }
 
+.nav-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: var(--brand-gradient);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 800;
+    white-space: nowrap;
+    z-index: 1;
+    box-shadow: 0 8px 22px rgba(160, 107, 255, 0.28);
+}
+
+.nav-cta:hover { opacity: 0.95; }
+
 main {
     flex: 1;
     padding: 40px 0 64px;
