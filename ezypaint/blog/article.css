@@ -336,7 +336,8 @@ main {
         #050607;
 }
 
-.content .compare-facade {
+.content .compare-facade,
+.content .compare-photos {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: clamp(12px, 2vw, 20px);
@@ -347,11 +348,13 @@ main {
     background: transparent;
 }
 
-.content .compare-facade figure {
+.content .compare-facade figure,
+.content .compare-photos figure {
     margin: 0;
 }
 
-.content .compare-facade img {
+.content .compare-facade img,
+.content .compare-photos img {
     width: 100%;
     margin: 0;
     border-radius: 16px;
@@ -360,7 +363,8 @@ main {
     background: transparent;
 }
 
-.content .compare-facade figcaption {
+.content .compare-facade figcaption,
+.content .compare-photos figcaption {
     margin-top: 10px;
 }
 
@@ -389,7 +393,8 @@ main {
         gap: 24px;
     }
 
-    .content .compare-facade {
+    .content .compare-facade,
+    .content .compare-photos {
         grid-template-columns: 1fr;
         gap: 18px;
     }
