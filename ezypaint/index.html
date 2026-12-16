@@ -670,12 +670,12 @@
                 padding: 48px 0 16px;
             }
 
-            .preview-section .feature-copy,
-            .preview-section .feature-visual {
-                order: initial;
+            .preview-section .feature-copy {
+                order: 1;
             }
 
             .preview-section .feature-visual {
+                order: 2;
                 justify-content: center;
             }
 
@@ -711,17 +711,17 @@
                 padding: 36px 0;
             }
 
+            .feature .feature-copy,
             .feature.reverse .feature-copy,
-            .feature.reverse .feature-visual,
-            .feature:not(.reverse) .feature-copy,
-            .feature:not(.reverse) .feature-visual {
-                order: initial;
+            .feature:not(.reverse) .feature-copy {
+                order: 1;
             }
 
             .feature .feature-visual,
-            .feature.reverse .feature-visual {
+            .feature.reverse .feature-visual,
+            .feature:not(.reverse) .feature-visual {
+                order: 2;
                 justify-content: center;
-                order: -1;
             }
 
             .feature:not(.reverse) .feature-copy,
