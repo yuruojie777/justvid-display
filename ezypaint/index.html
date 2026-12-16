@@ -329,6 +329,8 @@
         .preview-section .feature-visual {
             order: 1;
             justify-content: flex-start;
+            opacity: 1;
+            transform: none;
         }
 
         .mockup-stage {
@@ -472,8 +474,8 @@
         .feature.reverse .feature-copy { order: 2; }
         .feature.reverse .feature-visual { order: 1; }
 
-        .feature-copy,
-        .feature-visual {
+        .feature > .feature-copy,
+        .feature > .feature-visual {
             opacity: 0;
             transition:
                 opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
@@ -481,22 +483,22 @@
             will-change: opacity, transform;
         }
 
-        .feature:not(.reverse) .feature-copy,
-        .feature.reverse .feature-visual {
+        .feature:not(.reverse) > .feature-copy,
+        .feature.reverse > .feature-visual {
             transform: translateX(-56px);
         }
 
-        .feature:not(.reverse) .feature-visual,
-        .feature.reverse .feature-copy {
+        .feature:not(.reverse) > .feature-visual,
+        .feature.reverse > .feature-copy {
             transform: translateX(56px);
         }
 
-        .feature-visual {
+        .feature > .feature-visual {
             transition-delay: 0.08s;
         }
 
-        .feature.is-in .feature-copy,
-        .feature.is-in .feature-visual {
+        .feature.is-in > .feature-copy,
+        .feature.is-in > .feature-visual {
             opacity: 1;
             transform: translateX(0);
         }
