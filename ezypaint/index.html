@@ -145,6 +145,7 @@
 
         main {
             flex: 1;
+            margin-top: -86px;
             padding: 0 0 64px;
         }
 
@@ -153,7 +154,7 @@
             width: 100vw;
             max-width: 100vw;
             margin-inline: calc(50% - 50vw);
-            min-height: min(92vh, 900px);
+            min-height: min(100svh, 920px);
             overflow: hidden;
             isolation: isolate;
         }
@@ -164,8 +165,9 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: 58% 42%;
+            object-position: 58% 38%;
             transform: scale(1.06);
+            filter: brightness(1.12) contrast(1.02) saturate(1.05);
             animation: hero-drift 18s ease-in-out infinite alternate;
             z-index: 0;
         }
@@ -175,8 +177,8 @@
             inset: 0;
             z-index: 1;
             background:
-                linear-gradient(90deg, rgba(8, 10, 14, 0.78) 0%, rgba(8, 10, 14, 0.42) 42%, rgba(8, 10, 14, 0.12) 68%, rgba(8, 10, 14, 0.28) 100%),
-                linear-gradient(180deg, rgba(8, 10, 14, 0.35) 0%, transparent 28%, rgba(8, 10, 14, 0.55) 100%);
+                linear-gradient(90deg, rgba(12, 16, 24, 0.38) 0%, rgba(12, 16, 24, 0.14) 38%, transparent 62%),
+                linear-gradient(180deg, transparent 0%, transparent 58%, rgba(12, 16, 24, 0.28) 100%);
             pointer-events: none;
         }
 
@@ -186,12 +188,12 @@
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
-            min-height: min(92vh, 900px);
+            min-height: min(100svh, 920px);
             width: 100%;
             max-width: var(--max);
             margin: 0 auto;
             padding:
-                calc(96px + env(safe-area-inset-top, 0px))
+                calc(108px + env(safe-area-inset-top, 0px))
                 var(--page-pad)
                 clamp(48px, 8vh, 88px);
             animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -548,17 +550,18 @@
         @media (max-width: 900px) {
             .hero-scene,
             .hero-copy {
-                min-height: min(88vh, 760px);
+                min-height: min(100svh, 780px);
             }
 
             .hero-media {
-                object-position: 62% 40%;
+                object-position: 62% 36%;
+                filter: brightness(1.14) contrast(1.02) saturate(1.06);
             }
 
             .hero-shade {
                 background:
-                    linear-gradient(180deg, rgba(8, 10, 14, 0.28) 0%, rgba(8, 10, 14, 0.18) 35%, rgba(8, 10, 14, 0.78) 100%),
-                    linear-gradient(90deg, rgba(8, 10, 14, 0.45) 0%, transparent 55%);
+                    linear-gradient(180deg, transparent 0%, transparent 52%, rgba(12, 16, 24, 0.36) 100%),
+                    linear-gradient(90deg, rgba(12, 16, 24, 0.28) 0%, transparent 60%);
             }
 
             .hero-copy {
