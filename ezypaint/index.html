@@ -292,6 +292,7 @@
             text-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
         }
 
+        /* Real gaussian blur via clipped hero mirror (backdrop-filter is unreliable here). */
         .lead-frost {
             position: absolute;
             inset: 0;
@@ -299,21 +300,41 @@
             border-radius: 18px;
             overflow: hidden;
             pointer-events: none;
-            -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 50%, transparent 100%);
-            mask-image: linear-gradient(90deg, #000 0%, #000 50%, transparent 100%);
+            -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 52%, transparent 100%);
+            mask-image: linear-gradient(90deg, #000 0%, #000 52%, transparent 100%);
         }
 
-        .lead-frost-blur {
+        .lead-frost-mirror {
             position: absolute;
-            inset: -24px;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            transform: scale(1.14);
+            transform-origin: center center;
+        }
+
+        .lead-frost-mirror .hero-media {
+            animation: none !important;
+            transition: none !important;
+            filter: blur(36px) saturate(1.05);
+            transform: none !important;
+            opacity: 0 !important;
+        }
+
+        .lead-frost-mirror .hero-media.is-active {
+            opacity: 1 !important;
+            z-index: 1;
+        }
+
+        .lead-frost-tint {
+            position: absolute;
+            inset: 0;
             background: linear-gradient(
                 90deg,
-                rgba(10, 14, 20, 0.48) 0%,
-                rgba(10, 14, 20, 0.26) 48%,
-                rgba(10, 14, 20, 0) 100%
+                rgba(0, 0, 0, 0.55) 0%,
+                rgba(0, 0, 0, 0.32) 48%,
+                rgba(0, 0, 0, 0) 100%
             );
-            -webkit-backdrop-filter: blur(30px) saturate(1.35);
-            backdrop-filter: blur(30px) saturate(1.35);
         }
 
         .lead-text {
@@ -852,7 +873,10 @@
                 <div class="hero-brand">EzyPaint</div>
                 <h1>Design your room's colors.</h1>
                 <p class="lead">
-                    <span class="lead-frost" aria-hidden="true"><span class="lead-frost-blur"></span></span>
+                    <span class="lead-frost" aria-hidden="true">
+                        <span class="lead-frost-mirror" data-lead-frost-mirror></span>
+                        <span class="lead-frost-tint"></span>
+                    </span>
                     <span class="lead-text">
                         EzyPaint is an AI paint color visualizer. Snap a photo and preview
                         colors on interiors and exteriors before you buy a single can.
@@ -996,20 +1020,55 @@
             var root = document.querySelector("[data-hero-slideshow]");
             if (!root) return;
 
-            var slides = Array.prototype.slice.call(root.querySelectorAll(".hero-media"));
+            var slideRoot = root.querySelector(".hero-slides");
+            var slides = Array.prototype.slice.call(slideRoot.querySelectorAll(".hero-media"));
             var phaseLabel = root.querySelector("[data-hero-phase]");
+            var frostMirror = root.querySelector("[data-lead-frost-mirror]");
+            var frostSlides = [];
             var setCount = 3;
             var setIndex = 0;
             var showingAfter = false;
             var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-            function show(set, phase) {
+            function syncFrostGeometry() {
+                if (!frostMirror) return;
+                var lead = root.querySelector(".lead");
+                if (!lead) return;
+                var sceneBox = root.getBoundingClientRect();
+                var leadBox = lead.getBoundingClientRect();
+                frostMirror.style.width = sceneBox.width + "px";
+                frostMirror.style.height = sceneBox.height + "px";
+                frostMirror.style.left = (sceneBox.left - leadBox.left) + "px";
+                frostMirror.style.top = (sceneBox.top - leadBox.top) + "px";
+            }
+
+            if (frostMirror && slideRoot) {
+                frostMirror.innerHTML = "";
                 slides.forEach(function (img) {
-                    var active = img.getAttribute("data-set") === String(set)
-                        && img.getAttribute("data-phase") === phase;
-                    img.classList.toggle("is-active", active);
-                    img.classList.toggle("is-after", active && phase === "after");
+                    var clone = img.cloneNode(true);
+                    clone.removeAttribute("width");
+                    clone.removeAttribute("height");
+                    frostMirror.appendChild(clone);
                 });
+                frostSlides = Array.prototype.slice.call(frostMirror.querySelectorAll(".hero-media"));
+                syncFrostGeometry();
+                window.addEventListener("resize", syncFrostGeometry);
+                if ("ResizeObserver" in window) {
+                    new ResizeObserver(syncFrostGeometry).observe(root);
+                }
+            }
+
+            function show(set, phase) {
+                function apply(list) {
+                    list.forEach(function (img) {
+                        var active = img.getAttribute("data-set") === String(set)
+                            && img.getAttribute("data-phase") === phase;
+                        img.classList.toggle("is-active", active);
+                        img.classList.toggle("is-after", active && phase === "after");
+                    });
+                }
+                apply(slides);
+                apply(frostSlides);
                 if (phaseLabel) {
                     phaseLabel.innerHTML = phase === "after"
                         ? 'After <span>color applied</span>'
@@ -1018,6 +1077,7 @@
             }
 
             show(0, "before");
+            syncFrostGeometry();
 
             if (reduceMotion) {
                 show(0, "after");
