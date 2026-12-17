@@ -4,14 +4,20 @@
   var lastPlacement = "unknown";
 
   function track(eventName, params) {
-    var payload = params || {};
+    var payload = Object.assign(
+      {
+        send_to: "G-VFRNXJ851C",
+        transport_type: "beacon"
+      },
+      params || {}
+    );
     try {
+      window.dataLayer = window.dataLayer || [];
       if (typeof window.gtag === "function") {
         window.gtag("event", eventName, payload);
-        return;
+      } else {
+        window.dataLayer.push(["event", eventName, payload]);
       }
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push(Object.assign({ event: eventName }, payload));
     } catch (err) {
       /* ignore analytics errors */
     }
@@ -105,9 +111,9 @@
         return;
       }
       if (event.target && event.target.closest("[data-get-app-modal-link]")) {
-        track("get_app_click", {
+            track("get_app_click", {
           placement: lastPlacement,
-          page_path: location.pathname,
+          click_page: location.pathname,
           device: "desktop",
           action: "modal_link"
         });
@@ -143,7 +149,7 @@
 
     track("get_app_click", {
       placement: placement,
-      page_path: location.pathname,
+      click_page: location.pathname,
       link_text: (el.textContent || "").replace(/\s+/g, " ").trim(),
       device: mobile ? "mobile" : "desktop",
       action: mobile ? "redirect" : "open_modal"
