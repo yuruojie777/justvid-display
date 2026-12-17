@@ -474,14 +474,14 @@
             height: auto;
         }
 
-        .hero-phone.is-before {
-            width: 52%;
+        .hero-phone.is-original {
+            width: 58%;
             transform: rotate(-5deg) translateY(22px);
             z-index: 1;
             opacity: 0.92;
         }
 
-        .hero-phone.is-after {
+        .hero-phone.is-preview {
             width: 62%;
             transform: rotate(4deg);
             z-index: 2;
@@ -816,7 +816,7 @@
 
         @media (prefers-reduced-motion: reduce) {
             .hero-media,
-            .hero-phone.is-after,
+            .hero-phone.is-preview,
             .hero-copy {
                 animation: none;
             }
@@ -826,7 +826,7 @@
                 transition: none;
             }
 
-            .hero-phone.is-after {
+            .hero-phone.is-preview {
                 transform: rotate(4deg);
             }
 
@@ -873,7 +873,7 @@
             <div class="hero-shade" aria-hidden="true"></div>
             <div class="hero-fade" aria-hidden="true"></div>
             <div class="hero-copy">
-                <div class="hero-phase" data-hero-phase>Before <span>→</span> After</div>
+                <div class="hero-phase" data-hero-phase>Original <span>→</span> Preview</div>
                 <div class="hero-brand">EzyPaint</div>
                 <h1>Design your room's colors.</h1>
                 <p class="lead">
@@ -897,15 +897,15 @@
             <div class="feature-visual">
                 <div class="mockup-stage">
                     <div class="mockup-glow" aria-hidden="true"></div>
-                    <div class="hero-phones" aria-label="Before and after paint preview">
-                        <div class="hero-phone is-before">
-                            <img src="assets/mockup1-before.png" alt="Living room photo before painting">
+                    <div class="hero-phones" aria-label="Original and Preview paint mockups">
+                        <div class="hero-phone is-original">
+                            <img src="assets/mockup1-before.png" alt="Original living room photo before a color preview">
                         </div>
-                        <div class="hero-phone is-after">
-                            <img src="assets/mockup1-after.png" alt="Same living room with a blue wall color preview">
+                        <div class="hero-phone is-preview">
+                            <img src="assets/mockup1-after.png" alt="Preview of the same living room with a blue wall color">
                         </div>
                         <div class="ba-chip" aria-hidden="true">
-                            Before <span>→</span> After
+                            Original <span>→</span> Preview
                         </div>
                     </div>
                 </div>
@@ -914,13 +914,13 @@
                 <div class="feature-step">01 — Preview</div>
                 <h2>Try it on your own photo.</h2>
                 <p>
-                    Upload a room or exterior shot and compare before and after —
+                    Upload a room or exterior shot and compare Original and Preview —
                     the same space, a new color, no paint yet.
                 </p>
                 <div class="feature-pills">
                     <span class="pill">Interior</span>
                     <span class="pill">Exterior</span>
-                    <span class="pill">Before → after</span>
+                    <span class="pill">Original → Preview</span>
                 </div>
             </div>
         </section>
@@ -977,14 +977,14 @@
                         so you can decide before the paint goes on the wall.
                     </p>
                     <div class="feature-pills">
-                        <span class="pill">Before → after</span>
+                        <span class="pill">Original → Preview</span>
                         <span class="pill">Interior &amp; exterior</span>
                         <span class="pill">Saved previews</span>
                     </div>
                 </div>
                 <div class="feature-visual">
                     <div class="mockup">
-                        <img src="assets/mockup3-history.png" alt="EzyPaint history of before and after previews">
+                        <img src="assets/mockup3-history.png" alt="EzyPaint history of Original and Preview comparisons">
                     </div>
                 </div>
             </article>
@@ -1076,8 +1076,8 @@
                 apply(frostSlides);
                 if (phaseLabel) {
                     phaseLabel.innerHTML = phase === "after"
-                        ? 'After <span>color applied</span>'
-                        : 'Before <span>→</span> After';
+                        ? 'Preview <span>color applied</span>'
+                        : 'Original <span>→</span> Preview';
                 }
             }
 
