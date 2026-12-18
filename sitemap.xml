@@ -110,9 +110,21 @@
   </url>
   <url>
     <loc>https://nutapps.com.au/ezypaint/blog/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nutapps.com.au/ezypaint/blog/posts/living-room-paint-color-ideas.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://nutapps.com.au/ezypaint/blog/posts/how-to-choose-the-right-paint-color-for-your-home.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://nutapps.com.au/ezypaint/blog/posts/how-to-paint-kitchen-cabinets-a-step-by-step-diy-guide.html</loc>
