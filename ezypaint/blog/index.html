@@ -14,335 +14,43 @@
     <title>EzyPaint Blog — Paint Color Guides</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="EzyPaint Blog: small room and bathroom paint colors, peeling paint repair, how to paint a room, wall prep, finishes, and previews before you buy.">
+    <link rel="canonical" href="https://nutapps.com.au/ezypaint/blog/">
     <link rel="icon" href="../ezypaint.png?v=2">
     <link rel="apple-touch-icon" href="../ezypaint.png?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #1A1A1C;
-            --bg-elevated: #12151A;
-            --bg-muted: #1A1F27;
-            --border: #2A313C;
-            --mint: #8EB6FF;
-            --violet: #A06BFF;
-            --text: #F3F5F7;
-            --muted: #9AA3B2;
-            --tertiary: #6B7380;
-            --max: 860px;
-            --nav-max: 1120px;
-            --page-pad: clamp(20px, 3vw, 40px);
-            --brand-gradient: linear-gradient(90deg, #4C8DFF 0%, #A06BFF 50%, #F25CA2 100%);
-            --page-gray: #1A1A1C;
-        }
-
-        * { box-sizing: border-box; }
-
-        html {
-            height: 100%;
-            background: var(--page-gray);
-        }
-
-        body {
-            margin: 0;
-            min-height: 100vh;
-            padding-inline: max(var(--page-pad), calc((100vw - var(--nav-max)) / 2));
-            font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            color: var(--text);
-            background: var(--page-gray);
-            display: flex;
-            flex-direction: column;
-        }
-
-        a { color: inherit; text-decoration: none; }
-        img { max-width: 100%; display: block; }
-
-        .wrap {
-            width: 100%;
-            max-width: var(--max);
-            margin: 0 auto;
-        }
-
-        .nav-wrap {
-            width: 100%;
-            max-width: var(--nav-max);
-            margin: 0 auto;
-        }
-
-        .nav-shell {
-            position: sticky;
-            top: 16px;
-            z-index: 50;
-            padding-top: 8px;
-        }
-
-        .nav {
-            position: relative;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            min-height: 62px;
-            padding: 8px 10px 8px 16px;
-            border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            background: rgba(18, 21, 26, 0.45);
-            backdrop-filter: blur(22px) saturate(1.35);
-            -webkit-backdrop-filter: blur(22px) saturate(1.35);
-            box-shadow:
-                0 16px 48px rgba(0, 0, 0, 0.28),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1),
-                inset 0 -1px 0 rgba(255, 255, 255, 0.03);
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 800;
-            font-size: 18px;
-            letter-spacing: 0.04em;
-            z-index: 1;
-            flex-shrink: 0;
-        }
-
-        .brand img {
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
-        }
-
-        .brand-name {
-            white-space: nowrap;
-        }
-
-        .nav-links {
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            z-index: 1;
-        }
-
-        .nav-links a {
-            padding: 10px 16px;
-            border-radius: 999px;
-            color: #fff;
-            font-size: 16px;
-            font-weight: 800;
-            transition: background 140ms ease;
-        }
-
-        .nav-links a:hover,
-        .nav-links a.is-active {
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        main {
-            flex: 1;
-            padding: 56px 0 64px;
-        }
-
-        .page-head {
-            text-align: center;
-            margin-bottom: 48px;
-        }
-
-        .page-head h1 {
-            margin: 0 0 12px;
-            font-size: clamp(34px, 5vw, 48px);
-            font-weight: 800;
-            letter-spacing: -0.035em;
-            line-height: 1.1;
-        }
-
-        .page-head p {
-            margin: 0;
-            color: var(--muted);
-            font-size: 16px;
-            line-height: 1.55;
-        }
-
-        .section-label {
-            margin: 0 0 18px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid var(--border);
-            font-size: 18px;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-        }
-
-        .section-label span {
-            color: var(--tertiary);
-            font-weight: 600;
-        }
-
-        .post-list {
-            display: grid;
-            gap: 18px;
-        }
-
-        .post {
-            display: grid;
-            grid-template-columns: 120px minmax(0, 1fr);
-            gap: 18px;
-            align-items: center;
-            padding: 6px;
-            border-radius: 18px;
-            transition: background 140ms ease;
-        }
-
-        a.post:hover {
-            background: rgba(255, 255, 255, 0.03);
-        }
-
-        .post.is-soon {
-            cursor: default;
-            opacity: 0.72;
-        }
-
-        .soon-tag {
-            display: inline-block;
-            margin-top: 6px;
-            color: var(--mint);
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-        }
-
-        .thumb {
-            width: 120px;
-            height: 120px;
-            border-radius: 16px;
-            border: 1px solid var(--border);
-            background:
-                linear-gradient(145deg, rgba(76, 141, 255, 0.22), rgba(160, 107, 255, 0.22) 50%, rgba(242, 92, 162, 0.16)),
-                var(--bg-muted);
-            overflow: hidden;
-            display: grid;
-            place-items: center;
-            color: var(--muted);
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-        }
-
-        .thumb img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .post-body h2 {
-            margin: 0 0 8px;
-            font-size: clamp(18px, 2.4vw, 22px);
-            font-weight: 800;
-            letter-spacing: -0.025em;
-            line-height: 1.25;
-        }
-
-        .post-date {
-            color: var(--tertiary);
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        footer {
-            border-top: 1px solid var(--border);
-            padding: 18px 0 28px;
-            color: var(--tertiary);
-            font-size: 13px;
-        }
-
-        .footer-inner {
-            display: flex;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-            align-items: center;
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
-
-        .footer-links a:hover { color: var(--text); }
-
-        @media (max-width: 900px) {
-            .post {
-                grid-template-columns: 88px minmax(0, 1fr);
-                gap: 14px;
-            }
-
-            .thumb {
-                width: 88px;
-                height: 88px;
-                border-radius: 14px;
-            }
-
-            .brand-name {
-                display: none;
-            }
-
-            .nav-links {
-                position: static;
-                left: auto;
-                transform: none;
-                margin-left: auto;
-                gap: 2px;
-            }
-
-            .nav-links a {
-                padding: 8px 10px;
-                font-size: 14px;
-            }
-
-            .nav-links a[href="../privacy.html"],
-            .nav-links a[href="../terms.html"] {
-                display: none;
-            }
-
-            .nav-cta {
-                margin-left: 0;
-                min-height: 40px;
-                padding: 0 14px;
-                font-size: 13px;
-            }
-        }
-
-        .nav-cta {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            margin-left: auto;
-            min-height: 44px;
-            padding: 0 20px;
-            border-radius: 999px;
-            background: var(--brand-gradient);
-            color: var(--text);
-            font-size: 15px;
-            font-weight: 800;
-            white-space: nowrap;
-            z-index: 1;
-            box-shadow: 0 8px 22px rgba(160, 107, 255, 0.28);
-        }
-
-        .nav-cta:hover { opacity: 0.95; }
-    </style>
+    <link rel="stylesheet" href="blog.css?v=20261221b">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "EzyPaint Blog — Paint Color Guides",
+      "description": "EzyPaint Blog: small room and bathroom paint colors, peeling paint repair, how to paint a room, wall prep, finishes, and previews before you buy.",
+      "url": "https://nutapps.com.au/ezypaint/blog/",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "EzyPaint",
+        "url": "https://nutapps.com.au/ezypaint/"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "EzyPaint",
+      "url": "https://nutapps.com.au/ezypaint/",
+      "logo": "https://nutapps.com.au/icon.png"
+    }
+    </script>
 </head>
 <body>
     <div class="nav-shell">
         <div class="nav-wrap">
             <header class="nav">
                 <a class="brand" href="../">
-                    <img src="../ezypaint.png?v=2" alt="EzyPaint">
+                    <img src="../ezypaint.png?v=2" alt="EzyPaint" width="34" height="34">
                     <span class="brand-name">EzyPaint</span>
                 </a>
                 <nav class="nav-links" aria-label="Primary">
@@ -363,135 +71,181 @@
                 <p>How to preview a room, pick a shade, and decide before you buy paint.</p>
             </div>
 
-            <h2 class="section-label">Guides <span>(14)</span></h2>
-            <section class="post-list" aria-label="Blog posts">
-                <a class="post" href="posts/why-is-my-wall-paint-peeling-7-common-causes-and-how-to-fix-it.html">
-                    <div class="thumb" aria-hidden="true">
-                        <img src="images/peeling-paint-cover.jpg?v=2" alt="">
+            <div class="blog-toolbar">
+                <label class="search-field" for="blog-search">
+                    <span class="visually-hidden">Search guides</span>
+                    <input id="blog-search" type="search" placeholder="Search guides by title or topic" autocomplete="off">
+                </label>
+                <nav class="category-nav" id="category-nav" aria-label="Guide categories">
+                    <a href="./" class="is-active" data-category="all" aria-current="page">All Guides</a>
+                    <a href="./?category=interior" data-category="interior">Interior Paint Colors</a>
+                    <a href="./?category=exterior" data-category="exterior">Exterior Paint Colors</a>
+                    <a href="./?category=tips" data-category="tips">Painting Tips</a>
+                    <a href="./?category=inspiration" data-category="inspiration">Color Inspiration</a>
+                    <a href="./?category=visualization" data-category="visualization">Paint Visualization</a>
+                </nav>
+            </div>
+
+            <p class="results-meta" id="results-meta">14 guides</p>
+
+            <section class="card-grid" aria-label="Blog posts">
+                <a class="card" href="posts/why-is-my-wall-paint-peeling-7-common-causes-and-how-to-fix-it.html" data-categories="tips" data-search="why is my wall paint peeling 7 common causes and how to fix it moisture primer scrape painting tips">
+                    <div class="card-media">
+                        <img src="images/peeling-paint-cover.webp" alt="A small patch of beige wall paint lifting beside a window" width="1280" height="720">
                     </div>
-                    <div class="post-body">
+                    <div class="card-body">
+                        <div class="card-kicker"><span class="card-category">Painting Tips</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
                         <h2>Why Is My Wall Paint Peeling? 7 Common Causes and How to Fix It</h2>
-                        <div class="post-date"><time datetime="2026-12-21">Dec 21, 2026</time></div>
+                        <p>Why is my paint peeling? Moisture, dirty or glossy walls, and skipped primer are common causes. Fix peeling paint on walls so the next coat stays on.</p>
+                        <span class="card-link">Read article</span>
                     </div>
                 </a>
-                <a class="post" href="posts/best-paint-colors-for-small-rooms-9-ideas-to-make-a-room-feel-bigger.html">
-                    <div class="thumb" aria-hidden="true">
-                        <img src="images/small-room-cover.jpg" alt="">
+                <a class="card" href="posts/best-paint-colors-for-small-rooms-9-ideas-to-make-a-room-feel-bigger.html" data-categories="interior inspiration" data-search="best paint colors for small rooms 9 ideas to make a room feel bigger white gray sage cream interior inspiration">
+                    <div class="card-media">
+                        <img src="images/small-room-cover.webp" alt="A compact bedroom with soft white walls, a light ceiling, and daylight from one window" width="1280" height="720" loading="lazy">
                     </div>
-                    <div class="post-body">
+                    <div class="card-body">
+                        <div class="card-kicker"><span class="card-category">Interior Paint Colors</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
                         <h2>Best Paint Colors for Small Rooms: 9 Ideas to Make a Room Feel Bigger</h2>
-                        <div class="post-date"><time datetime="2026-12-21">Dec 21, 2026</time></div>
+                        <p>Best paint colors for small rooms: soft white, warm white, light gray, sage, and cream. Colors that make a room look bigger, plus ceiling pairings.</p>
+                        <span class="card-link">Read article</span>
                     </div>
                 </a>
-                <a class="post" href="posts/bathroom-paint-ideas-15-best-colors-to-transform-your-bathroom.html">
-                    <div class="thumb" aria-hidden="true">
-                        <img src="images/bathroom-paint-cover.jpg" alt="">
+                <a class="card" href="posts/bathroom-paint-ideas-15-best-colors-to-transform-your-bathroom.html" data-categories="interior inspiration" data-search="bathroom paint ideas 15 best colors small bathrooms powder rooms tile vanity steam">
+                    <div class="card-media">
+                        <img src="images/bathroom-paint-cover.webp" alt="Bathroom with painted walls, tile, and a vanity" width="1280" height="720" loading="lazy">
                     </div>
-                    <div class="post-body">
+                    <div class="card-body">
+                        <div class="card-kicker"><span class="card-category">Color Inspiration</span><time datetime="2026-12-19">Dec 19, 2026</time></div>
                         <h2>Bathroom Paint Ideas: 15 Best Colors to Transform Your Bathroom</h2>
-                        <div class="post-date"><time datetime="2026-12-19">Dec 19, 2026</time></div>
+                        <p>Bathroom paint ideas and bathroom paint colors for small bathrooms, powder rooms, and family baths. 15 colors, plus tile, vanity light, sheen, and steam checks before you buy.</p>
+                        <span class="card-link">Read article</span>
                     </div>
                 </a>
-                <a class="post" href="posts/how-to-paint-a-room-a-step-by-step-guide-for-beginners.html">
-                    <div class="thumb" aria-hidden="true">
-                        <img src="images/paint-room-cover.jpg" alt="">
+                <a class="card" href="posts/how-to-paint-a-room-a-step-by-step-guide-for-beginners.html" data-categories="tips" data-search="how to paint a room step by step guide for beginners prep cut in roll two coats">
+                    <div class="card-media">
+                        <img src="images/paint-room-cover.webp" alt="A room prepared for painting" width="1280" height="720" loading="lazy">
                     </div>
-                    <div class="post-body">
+                    <div class="card-body">
+                        <div class="card-kicker"><span class="card-category">Painting Tips</span><time datetime="2026-12-19">Dec 19, 2026</time></div>
                         <h2>How to Paint a Room: A Step-by-Step Guide for Beginners</h2>
-                        <div class="post-date"><time datetime="2026-12-19">Dec 19, 2026</time></div>
+                        <p>How to paint a room as a beginner: protect the space, prep the walls, cut in, roll two coats, and wait before you move furniture back. A step-by-step guide to painting walls.</p>
+                        <span class="card-link">Read article</span>
                     </div>
                 </a>
-                <a class="post" href="posts/living-room-paint-color-ideas.html">
-                    <div class="thumb" aria-hidden="true">
-                        <img src="images/living-room-colors-cover.jpg" alt="">
+                <a class="card" href="posts/living-room-paint-color-ideas.html" data-categories="interior inspiration" data-search="living room paint color ideas 15 beautiful colors green blue beige white gray">
+                    <div class="card-media">
+                        <img src="images/living-room-colors-cover.webp" alt="A sage green living room with a cream sofa and oak coffee table" width="1280" height="720" loading="lazy">
                     </div>
-                    <div class="post-body">
+                    <div class="card-body">
+                        <div class="card-kicker"><span class="card-category">Color Inspiration</span><time datetime="2026-12-18">Dec 18, 2026</time></div>
                         <h2>Living Room Paint Color Ideas: 15 Beautiful Colors to Transform Your Space</h2>
-                        <div class="post-date"><time datetime="2026-12-18">Dec 18, 2026</time></div>
+                        <p>Living room paint color ideas for green, blue, beige, white, and gray walls. 15 shades for real rooms, and how to test them before you buy.</p>
+                        <span class="card-link">Read article</span>
                     </div>
                 </a>
-                <a class="post" href="posts/how-to-choose-the-right-paint-color-for-your-home.html">
-                    <div class="thumb" aria-hidden="true">
-                        <img src="images/choose-home-color-cover.jpg" alt="">
+                <a class="card" href="posts/how-to-choose-the-right-paint-color-for-your-home.html" data-categories="interior" data-search="how to choose the right paint color for your home daylight furniture room size swatches">
+                    <div class="card-media">
+                        <img src="images/choose-home-color-cover.webp" alt="Sage, beige and blue sample boards in a sunlit room" width="1280" height="720" loading="lazy">
                     </div>
-                    <div class="post-body">
+                    <div class="card-body">
+                        <div class="card-kicker"><span class="card-category">Interior Paint Colors</span><time datetime="2026-12-18">Dec 18, 2026</time></div>
                         <h2>How to Choose the Right Paint Color for Your Home</h2>
-                        <div class="post-date"><time datetime="2026-12-18">Dec 18, 2026</time></div>
+                        <p>How to choose paint colors for your home using daylight, the furniture you keep, room size, large swatches, and a photo preview before you buy.</p>
+                        <span class="card-link">Read article</span>
                     </div>
                 </a>
-                <a class="post" href="posts/how-to-paint-kitchen-cabinets-a-step-by-step-diy-guide.html">
-                    <div class="thumb" aria-hidden="true">
-                        <img src="images/kitchen-cabinets-cover.jpg" alt="">
+                <a class="card" href="posts/how-to-paint-kitchen-cabinets-a-step-by-step-diy-guide.html" data-categories="tips" data-search="how to paint kitchen cabinets step by step diy degrease sand prime enamel">
+                    <div class="card-media">
+                        <img src="images/kitchen-cabinets-cover.webp" alt="Kitchen cabinets prepared for painting" width="1280" height="720" loading="lazy">
                     </div>
-                    <div class="post-body">
+                    <div class="card-body">
+                        <div class="card-kicker"><span class="card-category">Painting Tips</span><time datetime="2026-12-17">Dec 17, 2026</time></div>
                         <h2>How to Paint Kitchen Cabinets: A Step-by-Step DIY Guide</h2>
-                        <div class="post-date"><time datetime="2026-12-17">Dec 17, 2026</time></div>
+                        <p>How to paint kitchen cabinets DIY: degrease, sand, prime and paint with cabinet enamel for a durable finish, plus how to preview cabinet colors before you buy.</p>
+                        <span class="card-link">Read article</span>
                     </div>
                 </a>
-                <a class="post" href="posts/how-to-prep-walls-for-painting-7-steps-for-a-smooth-finish.html">
-                    <div class="thumb" aria-hidden="true">
-                        <img src="images/prep-walls-cover.jpg" alt="">
+                <a class="card" href="posts/how-to-prep-walls-for-painting-7-steps-for-a-smooth-finish.html" data-categories="tips" data-search="how to prep walls for painting 7 steps wash fill sand tape prime">
+                    <div class="card-media">
+                        <img src="images/prep-walls-cover.webp" alt="Walls being prepared for painting" width="1400" height="787" loading="lazy">
                     </div>
-                    <div class="post-body">
+                    <div class="card-body">
+                        <div class="card-kicker"><span class="card-category">Painting Tips</span><time datetime="2026-12-17">Dec 17, 2026</time></div>
                         <h2>How to Prep Walls for Painting: 7 Steps for a Smooth Finish</h2>
-                        <div class="post-date"><time datetime="2026-12-17">Dec 17, 2026</time></div>
+                        <p>How to prep walls for painting in 7 steps: wash walls, fill holes, sand smooth, tape edges and prime so new paint looks smooth and lasts.</p>
+                        <span class="card-link">Read article</span>
                     </div>
                 </a>
-                <a class="post" href="posts/paint-finishes-explained-how-to-choose-the-right-finish-for-every-room.html">
-                    <div class="thumb" aria-hidden="true">
-                        <img src="images/paint-finishes-cover.jpg" alt="">
+                <a class="card" href="posts/paint-finishes-explained-how-to-choose-the-right-finish-for-every-room.html" data-categories="tips" data-search="paint finishes explained matte eggshell satin semi-gloss gloss sheen">
+                    <div class="card-media">
+                        <img src="images/paint-finishes-cover.webp" alt="Paint finish samples showing different sheens" width="1280" height="720" loading="lazy">
                     </div>
-                    <div class="post-body">
+                    <div class="card-body">
+                        <div class="card-kicker"><span class="card-category">Painting Tips</span><time datetime="2026-12-17">Dec 17, 2026</time></div>
                         <h2>Paint Finishes Explained: How to Choose the Right Finish for Every Room</h2>
-                        <div class="post-date"><time datetime="2026-12-17">Dec 17, 2026</time></div>
+                        <p>Types of paint finishes explained: matte, eggshell, satin, semi-gloss and gloss. Learn which paint sheen works best for bedrooms, kitchens, bathrooms and trim.</p>
+                        <span class="card-link">Read article</span>
                     </div>
                 </a>
-                <a class="post" href="posts/how-to-choose-paint-colors-6-ways-to-test-before-you-buy.html">
-                    <div class="thumb" aria-hidden="true">
-                        <img src="images/choose-paint-colors-cover.jpg" alt="">
+                <a class="card" href="posts/how-to-choose-paint-colors-6-ways-to-test-before-you-buy.html" data-categories="visualization interior" data-search="how to choose paint colors 6 ways to test before you buy samples visualizer">
+                    <div class="card-media">
+                        <img src="images/choose-paint-colors-cover.webp" alt="Paint color cards and a sample pot on a wooden floor" width="1280" height="720" loading="lazy">
                     </div>
-                    <div class="post-body">
+                    <div class="card-body">
+                        <div class="card-kicker"><span class="card-category">Paint Visualization</span><time datetime="2026-12-16">Dec 16, 2026</time></div>
                         <h2>How to Choose Paint Colors: 6 Ways to Test Before You Buy</h2>
-                        <div class="post-date"><time datetime="2026-12-16">Dec 16, 2026</time></div>
+                        <p>How to choose paint colors before you buy: compare color cards, test sample pots and peel-and-stick samples, use an online paint color visualizer, then confirm under your own light.</p>
+                        <span class="card-link">Read article</span>
                     </div>
                 </a>
-                <a class="post" href="posts/how-to-visualize-exterior-paint-colors-on-your-house.html">
-                    <div class="thumb" aria-hidden="true">
-                        <img src="images/exterior-paint-cover.jpg" alt="">
+                <a class="card" href="posts/how-to-visualize-exterior-paint-colors-on-your-house.html" data-categories="exterior visualization" data-search="how to visualize exterior paint colors on your house facade doors trim curb appeal">
+                    <div class="card-media">
+                        <img src="images/exterior-paint-cover.webp" alt="House exterior used for paint color preview" width="1280" height="720" loading="lazy">
                     </div>
-                    <div class="post-body">
+                    <div class="card-body">
+                        <div class="card-kicker"><span class="card-category">Exterior Paint Colors</span><time datetime="2026-12-16">Dec 16, 2026</time></div>
                         <h2>How to Visualize Exterior Paint Colors on Your House</h2>
-                        <div class="post-date"><time datetime="2026-12-16">Dec 16, 2026</time></div>
+                        <p>Learn how to visualize exterior paint colors on your house: photograph the facade, preview house paint colors on walls, doors and trim, then confirm curb appeal before you buy.</p>
+                        <span class="card-link">Read article</span>
                     </div>
                 </a>
-                <a class="post" href="posts/why-does-paint-color-look-different-on-your-walls.html">
-                    <div class="thumb" aria-hidden="true">
-                        <img src="images/why-paint-looks-different-cover.jpg" alt="">
+                <a class="card" href="posts/why-does-paint-color-look-different-on-your-walls.html" data-categories="interior" data-search="why does paint color look different on your walls lighting undertones sheen">
+                    <div class="card-media">
+                        <img src="images/why-paint-looks-different-cover.webp" alt="Paint color shifting under different room light" width="1280" height="720" loading="lazy">
                     </div>
-                    <div class="post-body">
+                    <div class="card-body">
+                        <div class="card-kicker"><span class="card-category">Interior Paint Colors</span><time datetime="2026-12-16">Dec 16, 2026</time></div>
                         <h2>Why Does Paint Color Look Different on Your Walls?</h2>
-                        <div class="post-date"><time datetime="2026-12-16">Dec 16, 2026</time></div>
+                        <p>Why does paint color look different on your walls? Learn how lighting, undertones, room orientation, furniture bounce and sheen change paint color at home — and how to test properly.</p>
+                        <span class="card-link">Read article</span>
                     </div>
                 </a>
-                <a class="post" href="posts/how-to-visualize-paint-colors-on-walls-trim-doors-and-ceilings.html">
-                    <div class="thumb" aria-hidden="true">
-                        <img src="images/visualize-surfaces-cover.jpg" alt="">
+                <a class="card" href="posts/how-to-visualize-paint-colors-on-walls-trim-doors-and-ceilings.html" data-categories="visualization" data-search="how to visualize paint colors on walls trim doors and ceilings combinations">
+                    <div class="card-media">
+                        <img src="images/visualize-surfaces-cover.webp" alt="Room surfaces used to compare wall, trim, and door colors" width="1280" height="720" loading="lazy">
                     </div>
-                    <div class="post-body">
+                    <div class="card-body">
+                        <div class="card-kicker"><span class="card-category">Paint Visualization</span><time datetime="2026-12-16">Dec 16, 2026</time></div>
                         <h2>How to Visualize Paint Colors on Walls, Trim, Doors, and Ceilings</h2>
-                        <div class="post-date"><time datetime="2026-12-16">Dec 16, 2026</time></div>
+                        <p>Visualize paint colors on walls, trim, doors and ceilings. Compare wall and trim color combinations on your room photo, then confirm with samples before you paint.</p>
+                        <span class="card-link">Read article</span>
                     </div>
                 </a>
-                <a class="post" href="posts/how-to-find-a-paint-color-match-from-a-photo-or-color-code.html">
-                    <div class="thumb" aria-hidden="true">
-                        <img src="images/paint-color-match-cover.jpg" alt="">
+                <a class="card" href="posts/how-to-find-a-paint-color-match-from-a-photo-or-color-code.html" data-categories="visualization" data-search="how to find a paint color match from a photo or color code rgb hex">
+                    <div class="card-media">
+                        <img src="images/paint-color-match-cover.webp" alt="Paint color matching from a photo and swatch" width="1280" height="720" loading="lazy">
                     </div>
-                    <div class="post-body">
+                    <div class="card-body">
+                        <div class="card-kicker"><span class="card-category">Paint Visualization</span><time datetime="2026-12-16">Dec 16, 2026</time></div>
                         <h2>How to Find a Paint Color Match from a Photo or Color Code</h2>
-                        <div class="post-date"><time datetime="2026-12-16">Dec 16, 2026</time></div>
+                        <p>Find a paint color match from a photo, RGB or HEX code. Use a paint color finder carefully, preview candidates on your room, and confirm with real samples.</p>
+                        <span class="card-link">Read article</span>
                     </div>
                 </a>
             </section>
+
+            <div class="empty-state" id="empty-state">No guides match that search. Try another color, room, or painting step.</div>
         </div>
     </main>
 
@@ -505,6 +259,7 @@
             </div>
         </div>
     </footer>
-    <script src="../js/get-app.js?v=20261217" defer></script>
+    <script src="../js/get-app.js?v=20261221" defer></script>
+    <script src="blog.js?v=20261221" defer></script>
 </body>
 </html>
