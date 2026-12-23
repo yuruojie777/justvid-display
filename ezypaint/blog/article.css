@@ -278,6 +278,69 @@ main {
 
 .content li { margin-bottom: 8px; }
 
+.color-guide a {
+    color: var(--mint);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.color-guide h2[id] { scroll-margin-top: 110px; }
+
+.color-guide .paint-sample {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px 16px;
+    padding: 24px;
+    border-radius: 16px;
+    color: white;
+    font-size: 15px;
+}
+
+.paint-sample strong { font-size: 20px; }
+
+.color-guide .palette-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 12px;
+    margin: 20px 0 32px;
+}
+
+.palette-links a {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-decoration: none;
+}
+
+.palette-links a::before {
+    content: "";
+    display: block;
+    height: 46px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, .16);
+    background: linear-gradient(to right, #806A6D 50%, var(--pair) 50%);
+    margin-bottom: 6px;
+}
+
+.palette-links a:is(:hover, :focus-visible) { text-decoration: underline; }
+.palette-links small { display: block; font-size: 13px; color: var(--muted); }
+.color-guide figcaption { color: var(--muted); }
+
+.color-guide h2[id] + figure figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px 12px;
+    margin-top: 6px;
+    font-size: 14px;
+}
+
+.color-guide figcaption a { padding-block: 6px; }
+
 .content img {
     margin: 8px 0 22px;
     border-radius: 16px;
@@ -404,6 +467,19 @@ main {
         width: min(100%, 260px);
     }
 }
+
+/* Keep both versions of the same room in view, including on narrow screens. */
+.color-guide .compare {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    justify-items: center;
+    gap: clamp(10px, 3vw, 24px);
+    padding: clamp(16px, 4vw, 32px) clamp(10px, 3vw, 24px);
+}
+
+.color-guide .compare figure { width: min(100%, 228px); }
+.color-guide .compare img { width: 100%; height: auto; }
+.color-guide .compare figcaption { color: var(--text); }
 
 .content figure.fig-phone .phone-frame {
     width: 100%;
